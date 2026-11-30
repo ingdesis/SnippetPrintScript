@@ -33,4 +33,18 @@ class ObservabilityTests {
 
 		assertThat(output).contains("validar V11: 0 errores en").doesNotContain("secreto-del-usuario");
 	}
+
+	// Sin requestId, o con uno vacío o demasiado largo, se crea uno nuevo.
+	@Test
+	void aMissingBlankOrTooLongRequestIdIsReplaced() throws Exception {
+		for (var invalid : new String[] {null, " ", "x".repeat(101)}) {
+			var request = post("/validate").contentType(MediaType.APPLICATION_JSON)
+					.content("{\"code\": \"println(1);\", \"version\": \"1.1\"}");
+			if (invalid != null) {
+				request.header("X-Request-Id", invalid);
+			}
+			var created = mvc.perform(request).andReturn().getResponse().getHeader("X-Request-Id");
+			assertThat(created).hasSize(36).isNotEqualTo(invalid);
+		}
+	}
 }
