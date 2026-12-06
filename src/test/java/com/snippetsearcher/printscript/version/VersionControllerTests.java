@@ -15,12 +15,13 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc
 class VersionControllerTests {
 
-    @Autowired private MockMvc mvc;
+	@Autowired
+	private MockMvc mvc;
 
-    @Test
-    void respondsTheLibraryVersion() throws Exception {
-        mvc.perform(get("/version"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.library").value("0.3.2"));
-    }
+	@Test
+	void respondsTheLibraryVersion() throws Exception {
+		mvc.perform(get("/version"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.library").value("0.3.2"));
+	}
 }

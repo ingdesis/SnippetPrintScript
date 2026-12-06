@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class InvalidRulesHandler {
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    ProblemDetail handle(IllegalArgumentException exception) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
-    }
+	@ExceptionHandler(IllegalArgumentException.class)
+	ProblemDetail handle(IllegalArgumentException exception) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
+	}
 }

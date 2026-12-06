@@ -16,6 +16,7 @@ import static org.printscript.linter.config.LinterConfiguration.PRINTLN_ARGUMENT
 import static org.printscript.linter.config.LinterConfiguration.READ_INPUT_ARGUMENT_KEY;
 
 import java.util.List;
+
 import org.springframework.stereotype.Component;
 
 // Las reglas de PrintScript, con sus valores por defecto. Los nombres son los
@@ -24,37 +25,31 @@ import org.springframework.stereotype.Component;
 @Component
 public class RuleCatalog {
 
-    private static final List<Rule> LINT =
-            List.of(
-                    Rule.text(
-                            IDENTIFIER_FORMAT_KEY,
-                            List.of("camel case", "snake case"),
-                            true,
-                            "camel case"),
-                    Rule.bool(PRINTLN_ARGUMENT_KEY, true),
-                    Rule.bool(READ_INPUT_ARGUMENT_KEY, true));
+	private static final List<Rule> LINT = List.of(
+			Rule.text(IDENTIFIER_FORMAT_KEY, List.of("camel case", "snake case"), true, "camel case"),
+			Rule.bool(PRINTLN_ARGUMENT_KEY, true),
+			Rule.bool(READ_INPUT_ARGUMENT_KEY, true));
 
-    private static final List<Rule> FORMAT =
-            List.of(
-                    Rule.bool(SPACING_BEFORE_COLON_KEY, false),
-                    Rule.bool(SPACING_AFTER_COLON_KEY, true),
-                    Rule.opposite(SPACING_AROUND_EQUALS_KEY, NO_SPACING_AROUND_EQUALS_KEY, true),
-                    Rule.opposite(NO_SPACING_AROUND_EQUALS_KEY, SPACING_AROUND_EQUALS_KEY, false),
-                    Rule.bool(SPACE_SURROUNDING_OPERATIONS_KEY, true),
-                    // Pone un espacio entre todas las partes, incluso antes de ':' y dentro
-                    // de los paréntesis: arranca desactivada.
-                    Rule.bool(SINGLE_SPACE_SEPARATION_KEY, false),
-                    Rule.bool(LINE_BREAK_AFTER_STATEMENT_KEY, true),
-                    Rule.number(LINE_BREAKS_AFTER_PRINTLN_KEY, true, 0),
-                    Rule.opposite(IF_BRACE_SAME_LINE_KEY, IF_BRACE_BELOW_LINE_KEY, true),
-                    Rule.opposite(IF_BRACE_BELOW_LINE_KEY, IF_BRACE_SAME_LINE_KEY, false),
-                    Rule.number(INDENT_INSIDE_IF_KEY, true, 4));
+	private static final List<Rule> FORMAT = List.of(
+			Rule.bool(SPACING_BEFORE_COLON_KEY, false),
+			Rule.bool(SPACING_AFTER_COLON_KEY, true),
+			Rule.opposite(SPACING_AROUND_EQUALS_KEY, NO_SPACING_AROUND_EQUALS_KEY, true),
+			Rule.opposite(NO_SPACING_AROUND_EQUALS_KEY, SPACING_AROUND_EQUALS_KEY, false),
+			Rule.bool(SPACE_SURROUNDING_OPERATIONS_KEY, true),
+			// Pone un espacio entre todas las partes, incluso antes de ':' y dentro
+			// de los paréntesis: arranca desactivada.
+			Rule.bool(SINGLE_SPACE_SEPARATION_KEY, false),
+			Rule.bool(LINE_BREAK_AFTER_STATEMENT_KEY, true),
+			Rule.number(LINE_BREAKS_AFTER_PRINTLN_KEY, true, 0),
+			Rule.opposite(IF_BRACE_SAME_LINE_KEY, IF_BRACE_BELOW_LINE_KEY, true),
+			Rule.opposite(IF_BRACE_BELOW_LINE_KEY, IF_BRACE_SAME_LINE_KEY, false),
+			Rule.number(INDENT_INSIDE_IF_KEY, true, 4));
 
-    public List<Rule> lint() {
-        return LINT;
-    }
+	public List<Rule> lint() {
+		return LINT;
+	}
 
-    public List<Rule> format() {
-        return FORMAT;
-    }
+	public List<Rule> format() {
+		return FORMAT;
+	}
 }

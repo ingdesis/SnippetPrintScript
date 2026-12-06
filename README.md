@@ -134,7 +134,7 @@ En cada PR hacia `dev` o `main`, el CI (`.github/workflows/ci.yml`) corre `./gra
 
 | Herramienta | Qué revisa | Configuración |
 |---|---|---|
-| Spotless | Formato: google-java-format AOSP (4 espacios, 100 columnas) e imports sin usar en Java; sin espacios al final y con salto final en Markdown y YAML. Las mismas reglas que la librería PrintScript | `build.gradle` y `.editorconfig` |
+| Spotless | Formato: en Java, sin imports sin usar, sin espacios al final y con salto final; en Markdown y YAML, sin espacios al final y con salto final. No reacomoda el código | `build.gradle` y `.editorconfig` |
 | Checkstyle | Nombres y construcciones que suelen ser errores | `config/checkstyle/checkstyle.xml` |
 | PMD | Errores probables y malas prácticas | `config/pmd/ruleset.xml` (código) y `config/pmd/ruleset-test.xml` (tests) |
 | JaCoCo | Cobertura: mínimo **80 % de líneas**, sin contar `PrintScriptApplication` | `build.gradle` |

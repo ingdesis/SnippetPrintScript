@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class UnsupportedVersionHandler {
 
-    @ExceptionHandler(UnsupportedVersionException.class)
-    ProblemDetail handle(UnsupportedVersionException exception) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
-    }
+	@ExceptionHandler(UnsupportedVersionException.class)
+	ProblemDetail handle(UnsupportedVersionException exception) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
+	}
 }
