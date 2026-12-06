@@ -12,11 +12,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class VersionController {
 
-	public record VersionResponse(String library) {
-	}
+    public record VersionResponse(String library) {}
 
-	@GetMapping("/version")
-	public VersionResponse version() {
-		return new VersionResponse(ExecutionRunner.class.getPackage().getImplementationVersion());
-	}
+    @GetMapping("/version")
+    public VersionResponse version() {
+        return new VersionResponse(ExecutionRunner.class.getPackage().getImplementationVersion());
+    }
 }

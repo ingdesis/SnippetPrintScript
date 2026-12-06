@@ -12,14 +12,15 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
 @EnableWebSocket
 public class ExecutionWebSocketConfig implements WebSocketConfigurer {
 
-	private final ExecutionHandler handler;
+    private final ExecutionHandler handler;
 
-	public ExecutionWebSocketConfig(ExecutionHandler handler) {
-		this.handler = handler;
-	}
+    public ExecutionWebSocketConfig(ExecutionHandler handler) {
+        this.handler = handler;
+    }
 
-	@Override
-	public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-		registry.addHandler(handler, "/execute").addInterceptors(new RequestIdHandshakeInterceptor());
-	}
+    @Override
+    public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
+        registry.addHandler(handler, "/execute")
+                .addInterceptors(new RequestIdHandshakeInterceptor());
+    }
 }
