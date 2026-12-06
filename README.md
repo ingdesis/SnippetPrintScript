@@ -130,10 +130,11 @@ En cada PR hacia `dev` o `main`, el CI (`.github/workflows/ci.yml`) corre `./gra
 
 ### Linter y cobertura
 
-`./gradlew build` también corre el linter y mide la cobertura. Si algo falla, el build falla, y con él el CI. Ver **Linter y cobertura** en [Decisiones técnicas](https://github.com/ingdesis/SnippetSearcher#decisiones-técnicas) de SnippetSearcher.
+`./gradlew build` también revisa el formato, corre el linter y mide la cobertura. Si algo falla, el build falla, y con él el CI. `./gradlew spotlessApply` deja el código con el formato. Ver **Linter y cobertura** en [Decisiones técnicas](https://github.com/ingdesis/SnippetSearcher#decisiones-técnicas) de SnippetSearcher.
 
 | Herramienta | Qué revisa | Configuración |
 |---|---|---|
+| Spotless | Formato: en Java, sin imports sin usar, sin espacios al final y con salto final; en Markdown y YAML, sin espacios al final y con salto final. No reacomoda el código | `build.gradle` y `.editorconfig` |
 | Checkstyle | Nombres y construcciones que suelen ser errores | `config/checkstyle/checkstyle.xml` |
 | PMD | Errores probables y malas prácticas | `config/pmd/ruleset.xml` (código) y `config/pmd/ruleset-test.xml` (tests) |
 | JaCoCo | Cobertura: mínimo **80 % de líneas**, sin contar `PrintScriptApplication` | `build.gradle` |
