@@ -11,7 +11,6 @@ import java.util.concurrent.TimeUnit;
 
 import org.printscript.common.Version;
 import org.printscript.runner.ExecutionRunner;
-import org.printscript.runtime.InputProvider;
 import org.printscript.runtime.OutputPrinter;
 import org.printscript.runtime.RuntimePorts;
 import org.slf4j.Logger;
